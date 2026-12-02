@@ -11,6 +11,7 @@ import akka.stream.ActorMaterializer
 import com.typesafe.scalalogging.StrictLogging
 
 import scala.concurrent.{ ExecutionContext, Future }
+import com.kobr4.tradebot.api.CoinGeckoPriceAPI
 
 case class PairPrice(date: ZonedDateTime, price: BigDecimal)
 
@@ -110,5 +111,13 @@ object PairPrice extends StrictLogging {
   def fromUrlAsync(url: String)(implicit arf: ActorSystem, am: ActorMaterializer, ec: ExecutionContext): Future[PairPrices] = {
     logger.info("Loading prices from url {}", url)
     httpGetRequest(url).map(fromString(_, "PriceUSD"))
+  }
+
+  def fromCoinGecko(asset: Asset)(implicit arf: ActorSystem, am: ActorMaterializer, ec: ExecutionContext): Future[PairPrices] = {
+    logger.info("Loading prices from CoinGecko asset {}", asset)
+    val api = new CoinGeckoPriceAPI()
+    api
+      .fetchOhlc(api.assetToCoindId(asset), "usd", "180")
+      .map(list => PairPrices(list.map(ohlc => PairPrice(ohlc.date, ohlc.close))))
   }
 }
