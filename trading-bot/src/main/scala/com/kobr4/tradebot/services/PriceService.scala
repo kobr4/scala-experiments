@@ -48,6 +48,7 @@ object PriceService {
   }
 
   private def getPricesWithoutCache(asset: Asset)(implicit arf: ActorSystem, am: ActorMaterializer, ec: ExecutionContext): Future[PairPrices] = asset match {
+    /*
     case Asset.Btc => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.btc)
     case Asset.Eth => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.eth)
     case Asset.Xmr => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.xmr)
@@ -63,6 +64,21 @@ object PriceService {
     case Asset.Bch => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.bch)
     case Asset.Maid => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.maid)
     case Asset.Tether => PairPrice.fromUrlAsync(CoinMetricsPriceUrl.usdt)
+    */
+    case Asset.Btc => PairPrice.fromCoinGecko(asset)
+    case Asset.Eth => PairPrice.fromCoinGecko(asset)
+    case Asset.Xmr => PairPrice.fromCoinGecko(asset)
+    case Asset.Doge => PairPrice.fromCoinGecko(asset)
+    case Asset.Xem => PairPrice.fromCoinGecko(asset)
+    case Asset.Xrp => PairPrice.fromCoinGecko(asset)
+    case Asset.Xlm => PairPrice.fromCoinGecko(asset)
+    case Asset.Dgb => PairPrice.fromCoinGecko(asset)
+    case Asset.Ada => PairPrice.fromCoinGecko(asset)
+    case Asset.Ltc => PairPrice.fromCoinGecko(asset)
+    case Asset.Zec => PairPrice.fromCoinGecko(asset)
+    case Asset.Dash => PairPrice.fromCoinGecko(asset)
+    case Asset.Bch => PairPrice.fromCoinGecko(asset)
+    case Asset.Tether => PairPrice.fromCoinGecko(asset) 
     case other => YahooFinanceApi.fetchPriceData(other.toString)
   }
 

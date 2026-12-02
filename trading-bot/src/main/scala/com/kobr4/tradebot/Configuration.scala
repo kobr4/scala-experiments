@@ -66,6 +66,10 @@ class Configuration(config: Config) {
 
     val DB = config.getString("influx.db")
   }
+
+  object CoinGeckoApi {
+    val Key = config.getString("coingecko.api.key")
+  }  
 }
 
 object DefaultConfiguration extends Configuration(ConfigFactory.load())
