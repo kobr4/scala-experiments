@@ -41,6 +41,7 @@ object QuickstartServer extends App with StrictLogging with TradingBotRoutes {
     case _ =>
   }
 
+  /*
   SchedulerJob.fromDB(schedulingService) onComplete {
     case Failure(f) =>
       logger.error("Couldn't instantiate job from DB error: [{}]", f.getMessage)
@@ -48,6 +49,7 @@ object QuickstartServer extends App with StrictLogging with TradingBotRoutes {
       logger.info("Exiting service")
     case _ =>
   }
+  */
 
   //schedulingService.schedule("toto", "*/30 * * * * ?", () => println("Hello"))
   //#http-server
