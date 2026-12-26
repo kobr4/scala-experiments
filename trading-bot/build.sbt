@@ -25,7 +25,9 @@ libraryDependencies += "org.mockito" % "mockito-all" % "1.9.5" % Test
 libraryDependencies += "com.paulgoldbaum" %% "scala-influxdb-client" % "0.6.1"
 
 Test / testOptions := Seq(Tests.Filter(s => s.endsWith("Test")))
-
+Test / javaOptions ++= Seq(
+  "--add-opens=java.base/java.lang=ALL-UNNAMED"
+)
 TwirlKeys.templateImports += "com.kobr4.tradebot.api._"
 
 lazy val root = (project in file(".")).enablePlugins(SbtTwirl).enablePlugins(SbtWeb).enablePlugins(DockerPlugin).
